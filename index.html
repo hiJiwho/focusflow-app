@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusFlow | 포모도로 집중 타이머 & 할 일 관리</title>
+  <meta name="description" content="집중력을 극대화하는 모던 포모도로 타이머와 할 일 관리 웹 애플리케이션 FocusFlow입니다.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-group">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="brand-title">FocusFlow</span>
+          <span class="brand-badge">포커스플로우</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" aria-label="테마 전환 (다크/라이트)" title="테마 전환">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="openSettingsBtn" class="icon-btn" aria-label="설정 열기" title="타이머 및 알림 설정">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-layout">
+      <!-- Left / Top Column: Timer & Active Goal -->
+      <section class="timer-section card-box">
+        <!-- Mode Tabs -->
+        <nav class="mode-nav" aria-label="타이머 모드">
+          <button class="mode-tab active" data-mode="pomodoro">
+            <span class="mode-indicator"></span>
+            집중 (25분)
+          </button>
+          <button class="mode-tab" data-mode="shortBreak">
+            <span class="mode-indicator"></span>
+            짧은 휴식 (5분)
+          </button>
+          <button class="mode-tab" data-mode="longBreak">
+            <span class="mode-indicator"></span>
+            긴 휴식 (15분)
+          </button>
+        </nav>
+
+        <!-- Active Focus Target Banner -->
+        <div class="active-task-banner" id="activeTaskBanner">
+          <div class="active-badge">현재 집중 목표</div>
+          <p class="active-task-title" id="activeTaskTitle">할 일을 클릭해 집중 목표로 지정하세요</p>
+          <button id="clearActiveTaskBtn" class="clear-task-btn" title="목표 해제" style="display: none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- SVG Circular Timer Display -->
+        <div class="timer-display-container">
+          <svg class="progress-ring" viewBox="0 0 320 320">
+            <defs>
+              <linearGradient id="pomodoroGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f43f5e" />
+                <stop offset="100%" stop-color="#fb7185" />
+              </linearGradient>
+              <linearGradient id="shortBreakGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0ea5e9" />
+                <stop offset="100%" stop-color="#38bdf8" />
+              </linearGradient>
+              <linearGradient id="longBreakGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#10b981" />
+                <stop offset="100%" stop-color="#34d399" />
+              </linearGradient>
+            </defs>
+            <circle class="progress-ring__circle-bg" cx="160" cy="160" r="140" />
+            <circle class="progress-ring__circle" id="timerProgressRing" cx="160" cy="160" r="140" />
+          </svg>
+
+          <div class="timer-inner-content">
+            <div class="timer-time" id="timeDisplay">25:00</div>
+            <div class="timer-status" id="timerStatusLabel">준비 완료</div>
+          </div>
+        </div>
+
+        <!-- Timer Controls -->
+        <div class="timer-controls">
+          <button id="startPauseBtn" class="btn btn-primary btn-large">
+            <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <svg id="pauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+            <span id="startPauseText">시작</span>
+          </button>
+
+          <button id="resetBtn" class="btn btn-secondary" title="타이머 초기화">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span>리셋</span>
+          </button>
+
+          <button id="skipBtn" class="btn btn-secondary" title="다음 모드로 건너뛰기">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19"></line>
+            </svg>
+            <span>건너뛰기</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Stats & Task Manager -->
+      <section class="tasks-and-stats-section">
+        <!-- Daily Focus Stats Card -->
+        <div class="stats-card card-box">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 class="card-title">오늘의 집중 통계</h2>
+              <span class="card-subtitle" id="statsDateLabel">오늘 하루의 집중 기록입니다</span>
+            </div>
+            <button id="resetStatsBtn" class="subtle-link-btn" title="오늘의 통계 초기화">통계 리셋</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-icon-wrapper red">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path>
+                  <path d="M12 6v6l4 2"></path>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">완료한 포모도로</span>
+                <div class="stat-value"><strong id="statCompletedPomodoros">0</strong> <span class="unit">회</span></div>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-icon-wrapper blue">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 14 14"></polyline>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">총 집중 시간</span>
+                <div class="stat-value"><strong id="statTotalFocusMinutes">0</strong> <span class="unit">분</span></div>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-icon-wrapper green">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">완료한 할 일</span>
+                <div class="stat-value"><strong id="statCompletedTasks">0</strong> <span class="unit">개</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task Manager Card -->
+        <div class="tasks-card card-box">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 class="card-title">할 일 관리 (Tasks)</h2>
+              <span class="card-subtitle">목표를 클릭하면 타이머 집중 대상으로 설정됩니다</span>
+            </div>
+          </div>
+
+          <!-- Add Task Form -->
+          <form id="addTaskForm" class="add-task-form">
+            <div class="form-row">
+              <input 
+                type="text" 
+                id="taskInput" 
+                class="task-input" 
+                placeholder="어떤 일에 집중할 예정인가요? (예: 핵심 로직 구현)" 
+                maxlength="80" 
+                required 
+                autocomplete="off"
+              >
+              <div class="est-pomo-wrapper" title="예상 소요 포모도로 개수">
+                <span class="est-label">🍅 예상</span>
+                <input 
+                  type="number" 
+                  id="taskEstInput" 
+                  class="task-est-input" 
+                  min="1" 
+                  max="20" 
+                  value="1" 
+                  required
+                >
+              </div>
+              <button type="submit" class="btn btn-primary add-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>추가</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Filter & Count Toolbar -->
+          <div class="tasks-toolbar">
+            <div class="filter-tabs">
+              <button class="filter-btn active" data-filter="all">전체 <span class="badge" id="countAll">0</span></button>
+              <button class="filter-btn" data-filter="active">진행중 <span class="badge" id="countActive">0</span></button>
+              <button class="filter-btn" data-filter="completed">완료 <span class="badge" id="countCompleted">0</span></button>
+            </div>
+            <button id="clearCompletedBtn" class="subtle-link-btn" title="완료된 할 일 삭제">완료 항목 정리</button>
+          </div>
+
+          <!-- Task List -->
+          <ul class="task-list" id="taskList" aria-live="polite">
+            <!-- Dynamically populated tasks -->
+          </ul>
+
+          <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">📝</div>
+            <p class="empty-text">등록된 할 일이 없습니다.</p>
+            <p class="empty-subtext">새로운 작업을 추가하고 몰입을 시작해보세요!</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>FocusFlow &copy; 2026 &bull; 모던 포모도로 집중 타이머 &bull; 단축키: <kbd>Space</kbd> 시작/정지, <kbd>R</kbd> 리셋, <kbd>S</kbd> 건너뛰기</p>
+    </footer>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <div class="modal-header">
+        <h3 id="settingsModalTitle" class="modal-title">타이머 및 설정</h3>
+        <button id="closeSettingsBtn" class="icon-btn close-modal-btn" aria-label="닫기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="settingsForm" class="modal-body">
+        <div class="setting-group">
+          <label class="setting-title">시간 설정 (분 단위)</label>
+          <div class="duration-inputs-grid">
+            <div class="duration-field">
+              <label for="durPomodoro">집중 시간</label>
+              <div class="input-unit">
+                <input type="number" id="durPomodoro" min="1" max="120" value="25" required>
+                <span>분</span>
+              </div>
+            </div>
+            <div class="duration-field">
+              <label for="durShortBreak">짧은 휴식</label>
+              <div class="input-unit">
+                <input type="number" id="durShortBreak" min="1" max="60" value="5" required>
+                <span>분</span>
+              </div>
+            </div>
+            <div class="duration-field">
+              <label for="durLongBreak">긴 휴식</label>
+              <div class="input-unit">
+                <input type="number" id="durLongBreak" min="1" max="90" value="15" required>
+                <span>분</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-title">알림 및 오디오</label>
+          <div class="toggle-option">
+            <div class="option-info">
+              <span class="option-name">완료 시 효과음 (웹 오디오 차임)</span>
+              <span class="option-desc">시간이 종료되면 부드러운 하모닉 차임음을 재생합니다.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="soundEnabled" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="test-sound-row">
+            <button type="button" id="testSoundBtn" class="btn btn-secondary btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span>효과음 미리듣기</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-title">자동 전환 옵션</label>
+          <div class="toggle-option">
+            <div class="option-info">
+              <span class="option-name">휴식 시간 자동 시작</span>
+              <span class="option-desc">집중이 끝나면 휴식 타이머를 자동으로 시작합니다.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="autoStartBreaks">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-option">
+            <div class="option-info">
+              <span class="option-name">집중 시간 자동 시작</span>
+              <span class="option-desc">휴식이 끝나면 다음 집중 타이머를 자동으로 시작합니다.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="autoStartPomodoros">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="resetDefaultsBtn" class="btn btn-secondary">기본값 복원</button>
+          <button type="submit" class="btn btn-primary">설정 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
